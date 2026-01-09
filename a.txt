@@ -1,0 +1,9 @@
+
+https://github.com/Mouryace200405/maven8
+--execute shell
+cd maven-example
+mvn clean package
+
+archive artifacts
+maven-example/target/maven-example-1.0-SNAPSHOT.jar
+

@@ -1,0 +1,103 @@
+Step 1: Create a simple Maven 'HelloWorld' project using either Eclipse IDE or
+the terminal and Run a test build.
+Step 2: Create a Jenkins Job
+•
+•
+•
+Go to Jenkins Dashboard → Click New Item → Freestyle Project
+Enter Job Name: HelloWorld-Maven-Build
+Select Git as Source Code Management
+•
+Repository URL: Use a local Git repo or push your Maven project to
+GitHub and use that link.
+Step 3: Configure Build
+•
+ Under Build, add:
+mvn clean package
+•
+ Under Post-build Actions, select:
+o
+ Archive the artifact: target/helloworld-1.0-SNAPSHOT.jar
+Save and Build the Project.
+Step 4: Create an Ansible Playbook for Deployment
+Create the directory for the playbook:
+mkdir -p ~/ansible-deploy
+cd ~/ansible-deploy
+nano deploy.yml
+Add the following Ansible playbook:
+
+---
+- name: Deploy HelloWorld App
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Create deployment directory
+      file:
+        path: /opt/myapp
+        state: directory
+        mode: '0755'
+
+    - name: Copy the JAR file
+      copy:
+        src: /var/lib/jenkins/workspace/HelloWorld-Maven-Build/target/helloworld-1.0-SNAPSHOT.jar
+        dest: /opt/myapp/helloworld.jar
+        mode: '0755'
+
+    - name: Run application
+      shell: nohup java -jar /opt/myapp/helloworld.jar > /opt/myapp/app.log 2>&1 &
+
+
+
+Step 5: Integrate Ansible with Jenkins
+•
+ Open Jenkins Dashboard → Select HelloWorld-Maven-Build job
+•
+ Go to Configure → Post-build Actions
+•
+ Click "Invoke Ansible Playbook"
+o
+ Playbook Path: /home/user/ansible-deploy/deploy.yml
+o
+ Inventory File: /etc/ansible/hosts
+Save and Trigger the Build.
+
+
+
+"""
+Building jar:
+/var/lib/jenkins/workspace/hallomaven/helloworld/target/helloworld-1.0-SNAPSHOT.jar
+  locate and add 
+
+  path will be :
+  helloworld/target/helloworld-1.0-SNAPSHOT.jar
+ 
+ remove all and put this ::
+ helloworld/target/*.jar
+
+
+in jenkins:
+
+source code manage ment : none
+
+build steps ::
+
+    execute shell :: cp -r /opt/jenkins-projects/pg8/* .
+    invoke top level maven projects: 
+        goals:: clean package
+        pom :: helloworld/pom.xml
+
+    invoke ansible playbooks ::
+        playbookspath :: /opt/ansible/ansible-deploy/deploy.yml
+        file or host :: /etc/ansible/hosts
+
+post build steps ::
+
+    files to archieve ::helloworld/target/*.jar
+
+    and checck these ::
+     Use default excludes
+     Treat include and exclude patterns as case sensitive
+
+
+save apply and build

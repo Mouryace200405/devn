@@ -1,0 +1,72 @@
+gradle init --type java-application
+
+thn 2 
+thn 1
+
+build.gradle
+
+plugins {
+id 'application'
+}
+application {
+mainClass = 'com.example.AdditionOperation'
+}
+repositories {
+mavenCentral()
+}
+dependencies {
+testImplementation 'junit:junit:4.13.2'
+}
+test {
+outputs.upToDateWhen { false }
+testLogging {
+events "passed", "failed", "skipped"
+exceptionFormat "full"
+showStandardStreams = true
+}
+}
+
+----
+
+src/main/java/org/example/
+chnage app.java to AdditionOperation.java
+
+package com.example;
+public class AdditionOperation {
+public static void main(String[] args) {
+double num1 = 5;
+double num2 = 10;
+double sum = num1 + num2;
+System.out.printf("The sum of %.2f and %.2f is %.2f%n", num1, num2, sum);
+}
+}
+
+----
+
+src/test/java/org/example/
+chnage apptest.java to additionoperationtest.java
+
+package com.example;
+import org.junit.Test;
+import static org.junit.Assert.*;
+public class AdditionOperationTest {
+@Test
+public void testAddition() {
+double num1 = 5;
+double num2 = 10;
+double expectedSum = num1 + num2;
+double actualSum = num1 + num2;
+assertEquals(expectedSum, actualSum, 0.01);
+}
+}
+---
+
+gradle build
+
+gradle run
+
+gradle test
+
+---
+
+

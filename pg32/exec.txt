@@ -1,0 +1,56 @@
+gradle init --type java-application
+
+1
+1
+17
+
+
+
+plugins {
+kotlin("jvm") version "1.8.21"
+application
+}
+repositories {
+mavenCentral()
+}
+dependencies {
+implementation(kotlin("stdlib"))
+testImplementation("junit:junit:4.13.2")
+}
+application {
+mainClass.set("com.example.MainKt")
+}
+tasks.test {
+useJUnit()
+testLogging {
+events("passed", "failed", "skipped")
+exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+showStandardStreams = true
+}
+outputs.upToDateWhen { false }
+}
+java {
+toolchain {
+languageVersion.set(JavaLanguageVersion.of(17))
+}
+}
+
+src/main/java change name to mAin.kt
+package com.example
+fun addNumbers(num1: Double, num2: Double): Double {
+return num1 + num2
+}
+fun main() {
+val num1 = 10.0
+val num2 = 5.0
+val result = addNumbers(num1, num2)
+println("The sum of $num1 and $num2 is: $result")
+}
+
+//remove everythiing in  apptest.java
+
+gradle build
+
+gradle run 
+
+gradle test 

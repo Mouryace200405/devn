@@ -1,0 +1,77 @@
+ mvn archetype:generate \
+-DgroupId=com.example \
+-DartifactId=MyMavenApp \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DinteractiveMode=false
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<modelVersion>4.0.0</modelVersion>
+<groupId>com.example</groupId>
+<artifactId>MyMavenApp</artifactId>
+<version>1.0-SNAPSHOT</version>
+<properties>
+<maven.compiler.source>1.8</maven.compiler.source>
+<maven.compiler.target>1.8</maven.compiler.target>
+</properties>
+<dependencies>
+<!-- JUnit for testing -->
+<dependency>
+<groupId>junit</groupId>
+<artifactId>junit</artifactId>
+<version>4.13.2</version>
+<scope>test</scope>
+</dependency>
+</dependencies>
+<build>
+<plugins>
+<!-- Run unit tests -->
+<plugin>
+<groupId>org.apache.maven.plugins</groupId>
+<artifactId>maven-surefire-plugin</artifactId>
+<version>2.22.2</version>
+<configuration>
+<redirectTestOutputToFile>false</redirectTestOutputToFile>
+<useSystemOut>true</useSystemOut>
+</configuration>
+</plugin>
+</plugins>
+</build>
+</project>
+
+package com.example;
+public class App {
+public int add(int a, int b) {
+return a + b;
+}
+public static void main(String[] args) {
+App app = new App();
+int result = app.add(2, 3);
+System.out.println("2 + 3 = " + result);
+System.out.println("Application executed successfully!");
+}
+}
+
+package com.example;
+import org.junit.Assert;
+import org.junit.Test;
+public class AppTest {
+@Test
+public void testAdd() {
+App app = new App();
+int result = app.add(2, 3);
+System.out.println("Running test: 2 + 3 = " + result);
+Assert.assertEquals(5, result);
+}
+}
+
+mvn compile
+
+mvn test
+
+mvn package
+
+java -cp target/MyMavenApp-1.0-SNAPSHOT.jar com.example.App

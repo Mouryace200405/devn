@@ -1,0 +1,72 @@
+Create a Maven Project in Eclipse (Skip Archetype)
+1. Open Eclipse IDE
+Navigate to:
+File → New → Project → Maven → Maven Project → Click Next
+2. In the wizard:
+•
+ Uncheck "Create a simple project (skip archetype selection)" → � Check this box
+•
+ Click Next
+3. Fill in:
+•
+ Group Id: com.example
+•
+ Artifact Id: helloworld-ci
+•
+ Version: default
+•
+ Packaging: jar
+→ Click Finish
+4. Eclipse creates a blank Maven structure:
+•
+ Add new class: src/main/java/com/example/App.java
+5. Build and Test Locally (Optional Pre-check)
+•
+ Right-click the project → Run As → Maven install.
+•
+ Verify build success in console.
+Push Code to GitHub Using Eclipse IDE:
+1. Share Maven Project to Git
+•
+ Right-click on your Maven project → Team → Share Project
+•
+ Select Git → Next
+•
+ Choose or create a local repository → Finish
+2. Commit Your Project
+•
+ Right-click project → Team → Commit
+•
+ Enter commit message (e.g., "Initial Commit")
+•
+ Stage all ﬁles (select all checkboxes) → Click Commit
+3. Create GitHub Repository (via browser)
+•
+ Go to https://github.com → Click + New repository
+•
+ Set repo name (e.g., maven-jenkins-ci)
+•
+ Do not add README or .gitignore → Click Create repository
+4. Push to GitHub from Eclipse
+•
+ In Eclipse, open Git Repositories view (Window → Show View → Other → Git → Git
+Repositories)
+•
+ Right-click your local repo → Remote → Conﬁgure Push to Upstream
+•
+ Enter GitHub URL (e.g., https://github.com/yourusername/maven-jenkins-ci.git)
+•
+ Click Next → Select master or main as source & destination → Add Spec
+•
+ Click Finish → Right-click project → Team → Push Branch 'main'
+
+
+ STEP 1: From the Jenkins dashboard, click “New Item”, enter a job name, select “Freestyle
+project”, and click OK to create a new Jenkins job for your Maven project.
+STEP 2: In the project conﬁguration page, under “Source Code Management”, select Git, then
+provide the GitHub repository URL and specify the branch (e.g., */main).
+STEP 3: Scroll down & enable “GitHub hook trigger for GITScm polling” to automatically start
+builds when code is pushed to GitHub. In the Environment section, check "Delete workspace
+before build starts" to ensure a clean build each time.
+STEP 4: Since the pom.xml is inside a subdirectory (e.g., MyMaven), update the POM ﬁeld with
+the correct relative path like MyMaven/pom.xml to ensure Jenkins builds the right ﬁle.

@@ -1,0 +1,58 @@
+Inventory:
+In Ansible, the inventory is a �ile that contains a list of target machines (hosts) where automation
+tasks will be executed. ansible_connection=local It de�ines groups or individual hosts with connection details. For example,
+using localhost allows you to test and run playbooks (INI/YAML on format) your own
+system without needing remote access. The inventory can be static or
+dynamic, depending on your infrastructure.
+
+
+Playbook:
+A playbook in Ansible is a YAML-formatted �ile that outlines the desired state of a system through
+a series of tasks. Each play de�ines which hosts to target and what actions to perform using Ansible
+modules. Playbooks are human-readable, version-controllable, and reusable, making them ideal
+for automating server setup, software installation, con�iguration changes, and more.
+
+
+Module:
+Modules are the core building blocks in Ansible used to carry out speci�ic operations within (apt, yum),
+ tasks.
+They are like small (copy, programs �ile), that perform actions (service), such as installing packages (debug).
+managing �iles controlling services or providing debug outputModules make Ansible highly extensible and easy to use for a wide range of automation tasks.
+
+Step 1: Install Ansible on Ubuntu
+sudo apt update
+sudo apt install ansible -y
+
+
+Step 2: Check Ansible is Installed
+ansible –version
+
+
+Step 3: Test Connection with localhost - Create or edit the Ansible inventory �ile
+sudo nano /etc/ansible/hosts
+
+
+Add:
+[local]
+localhost ansible_connection=local
+
+
+Then test:
+ansible localhost -m ping
+
+
+Step 4: Create a Directory for Playbooks
+mkdir ~/ansible-playbooks
+cd ~/ansible-playbooks
+
+---
+- name: First Basic PB
+  hosts: localhost
+
+  tasks:
+  - name: Test Connectivity
+    ping:
+  - name: "Print Output"
+    debug: msg="Alright!!"
+
+
